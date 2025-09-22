@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroScan - مساعد أورام الدماغ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- نافذة إخلاء المسؤولية -->
+    <div class="modal" id="disclaimerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> إخلاء المسؤولية الطبية</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>هذا التطبيق (NeuroScan) هو أداة مساعدة فقط <strong>وليس بديلاً عن التشخيص الطبي المحترف</strong>.</p>
+                <br>
+                <p><strong>يجب أن تعلم أن:</strong></p>
+                <ul>
+                    <li>هذا التطبيق لا يوفر تشخيصاً طبياً دقيقاً</li>
+                    <li>لا يمكن الاعتماد عليه لتشخيص أو علاج أي حالة طبية</li>
+                    <li>النتائج المقدمة هي لأغراض إعلامية فقط</li>
+                    <li>يجب عليك دائماً استشارة طبيب مختص للتشخيص والعلاج</li>
+                </ul>
+                <br>
+                <p style="color: #d32f2f; font-weight: bold;">
+                    في حالة الطوارئ الطبية، يرجى الاتصال بالطوارئ فوراً أو التوجه إلى أقرب مستشفى.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="acceptDisclaimer">أوافق وأستمر</button>
+                <button class="btn btn-danger" id="rejectDisclaimer">لا أوافق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-brain"></i>
+            <h1>NeuroScan</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="home"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="#" class="nav-link" data-section="about"><i class="fas fa-info-circle"></i> عن التطبيق</a></li>
+                <li><a href="#" class="nav-link" data-section="contact"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar">
+            <div class="card">
+                <h3><i class="fas fa-info-circle"></i> معلومات عن التطبيق</h3>
+                <p>هذا التطبيق يستخدم الذكاء الاصطناعي لتحليل صور الرنين المغناطيسي للدماغ والمساعدة في الكشف عن وجود أورام.</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-search"></i> أنواع الأورام</h3>
+                <ul>
+                    <li>ورم في الخلايا الدبقية (Glioma)</li>
+                    <li>ورم في الأغشية السحائية (Meningioma)</li>
+                    <li>ورم في الغدة النخامية (Pituitary)</li>
+                    <li>لا يوجد ورم (No Tumor)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-exclamation-triangle"></i> ملاحظة مهمة</h3>
+                <p>هذه الأداة للمساعدة فقط ولا تغني عن تشخيص الطبيب. الدقة ليست 100% ويجب دائماً استشارة متخصص.</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-ambulance"></i> للطوارئ</h3>
+                <p>إذا كنت تعاني من أعراض خطيرة مثل صداع شديد مفاجئ، نوبات صرع، ضعف في الرؤية أو الكلام، يرجى التوجه إلى أقرب طوارئ فوراً.</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-history"></i> المحادثات الحديثة</h3>
+                <div id="recent-chats">
+                    <p>سيظهر هنا سجل المحادثات الخاصة بك</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- الأقسام الرئيسية -->
+        <main class="main-content">
+            <!-- قسم المحادثة (الرئيسي) -->
+            <section id="home-section" class="chat-area page-section active">
+                <div class="chat-header">
+                    <h2><i class="fas fa-comments"></i> نورو المساعد - تحليل أورام الدماغ</h2>
+                    <p>أنا هنا لمساعدتك في تجميع أعراضك وتحليل صور الأشعة قبل مراجعة الطبيب</p>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="bot-icon">🤖</div>
+                        <div class="message-content">
+                            مرحباً! أنا <strong>نورو المساعد</strong>. سأساعدك في تجميع معلومات عن الأعراض التي تعاني منها وتحليل صور الأشعة. كيف يمكنني مساعدتك اليوم؟
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    <button type="button" class="btn btn-upload" id="uploadBtn">
+                        <i class="fas fa-upload"></i> تحميل صورة
+                    </button>
+                    <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا...">
+                    <button class="btn btn-primary" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i> إرسال
+                    </button>
+                </div>
+
+                <div class="progress-bar" id="progressBar" style="display: none;">
+                    <div class="progress" id="progress"></div>
+                </div>
+            </section>
+
+            <!-- قسم عن التطبيق -->
+            <section id="about-section" class="chat-area page-section">
+                <div class="chat-header">
+                    <h2><i class="fas fa-info-circle"></i> عن تطبيق NeuroScan</h2>
+                    <p>تعرف أكثر على تطبيقنا وطريقة عمله</p>
+                </div>
+
+                <div class="card about-content">
+                    <h3>ما هو NeuroScan؟</h3>
+                    <p>NeuroScan هو تطبيق مبتكر يستخدم تقنيات الذكاء الاصطناعي المتقدمة لتحليل صور الرنين المغناطيسي للدماغ والمساعدة في الكشف المبكر عن الأورام. تم تطويره ليكون أداة مساعدة للأطباء والمرضى على حد سواء.</p>
+
+                    <h3>كيف يعمل التطبيق؟</h3>
+                    <p>يعمل NeuroScan من خلال خوارزميات متقدمة للتعلم العميق تم تدريبها على آلاف الصور الطبية لتحديد الأنماط والإشارات الدالة على وجود أورام في الدماغ.</p>
+
+                    <h3>مميزات NeuroScan</h3>
+                    <ul>
+                        <li>تحليل سريع ودقيق لصور الأشعة</li>
+                        <li>واجهة مستخدم عربية بسيطة وسهلة الاستخدام</li>
+                        <li>نتائج مفصلة مع نسب ثقة واضحة</li>
+                        <li>لا حاجة لخبرة تقنية لاستخدام التطبيق</li>
+                        <li>يعمل على جميع الأجهزة والمتصفحات</li>
+                    </ul>
+
+                    <h3>فريق التطوير</h3>
+                    <p>تم تطوير NeuroScan بواسطة فريق من خبراء الذكاء الاصطناعي والمطورين المتخصصين في المجال الطبي، بهدف تقديم حلول تكنولوجية مبتكرة تساهم في تحسين الرعاية الصحية.</p>
+
+                    <div class="chat-input">
+                        <button class="btn btn-primary" id="backToChatFromAbout">
+                            <i class="fas fa-arrow-right"></i> العودة إلى المحادثة
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم اتصل بنا -->
+            <section id="contact-section" class="chat-area page-section">
+                <div class="chat-header">
+                    <h2><i class="fas fa-envelope"></i> اتصل بنا</h2>
+                    <p>نحن هنا لمساعدتك والإجابة على استفساراتك</p>
+                </div>
+
+                <div class="card contact-content">
+                    <h3>تواصل مع فريق NeuroScan</h3>
+                    <p>نسعد بتواصلك معنا ونرحب بأسئلتك واستفساراتك حول تطبيق NeuroScan. فريق الدعم لدينا يعمل على مدار الساعة لمساعدتك.</p>
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>البريد الإلكتروني</h4>
+                                <p>alolofid@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>رقم الهاتف</h4>
+                                <p>+967 771 840 055</p>
+                                <p>+967 774 530 729</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>العنوان</h4>
+                                <p>صنعاء، الجمهورية اليمنية </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>أرسل لنا رسالة</h3>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" placeholder="أدخل اسمك الكامل">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" placeholder="اكتب رسالتك هنا..."></textarea>
+                        </div>
+
+                        <div class="chat-input">
+                            <button type="button" class="btn btn-primary" id="sendMessageBtn">
+                                <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                            </button>
+                            <button type="button" class="btn btn-upload" id="backToChatFromContact">
+                                <i class="fas fa-arrow-right"></i> العودة
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

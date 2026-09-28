@@ -28,7 +28,7 @@ app.add_middleware(
 )
 
 # إعداد Gemini API
-GEMINI_API_KEY = "AIzaSyCEZVsHAio0Lq9JnfRS3IB5pa5ZVcKER1s"
+GEMINI_API_KEY = "ضع ال API الخاص بك"
 
 try:
     genai.configure(api_key=GEMINI_API_KEY)
